@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" font-family="sans-serif" font-size="14">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#999"/>
+    </marker>
+  </defs>
+  <rect width="820" height="520" fill="#ffffff"/>
+
+  <!-- Part A: pipeline grid -->
+  <text x="20" y="24" font-weight="bold" fill="#222">page-64 的程式在 pipeline 裡，看 CC 5 那一欄</text>
+  <rect x="520" y="36" width="90" height="146" fill="#fff6cc" stroke="#e0b000" stroke-width="1.5"/>
+  <g text-anchor="middle" fill="#444" font-size="13">
+    <text x="205" y="54">CC 1</text><text x="295" y="54">CC 2</text><text x="385" y="54">CC 3</text>
+    <text x="475" y="54">CC 4</text><text x="565" y="54" font-weight="bold" fill="#222">CC 5</text>
+    <text x="655" y="54">CC 6</text><text x="745" y="54">CC 7</text>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#222">
+    <text x="20" y="85">sub x2,x1,x3</text>
+    <text x="20" y="125">and x12,x2,x5</text>
+    <text x="20" y="165">or  x13,x6,x2</text>
+  </g>
+  <g stroke="#888" fill="#eef1f5">
+    <rect x="163" y="65" width="84" height="28"/><rect x="253" y="65" width="84" height="28"/><rect x="343" y="65" width="84" height="28"/><rect x="433" y="65" width="84" height="28"/><rect x="523" y="65" width="84" height="28" fill="#bfdcff"/>
+    <rect x="253" y="105" width="84" height="28"/><rect x="343" y="105" width="84" height="28"/><rect x="433" y="105" width="84" height="28"/><rect x="523" y="105" width="84" height="28" fill="#ffe08a"/><rect x="613" y="105" width="84" height="28"/>
+    <rect x="343" y="145" width="84" height="28"/><rect x="433" y="145" width="84" height="28"/><rect x="523" y="145" width="84" height="28" fill="#c9f0d2"/><rect x="613" y="145" width="84" height="28"/><rect x="703" y="145" width="84" height="28"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="205" y="84">IF</text><text x="295" y="84">ID</text><text x="385" y="84">EX</text><text x="475" y="84">MEM</text><text x="565" y="84">WB</text>
+    <text x="295" y="124">IF</text><text x="385" y="124">ID</text><text x="475" y="124">EX</text><text x="565" y="124">MEM</text><text x="655" y="124">WB</text>
+    <text x="385" y="164">IF</text><text x="475" y="164">ID</text><text x="565" y="164">EX</text><text x="655" y="164">MEM</text><text x="745" y="164">WB</text>
+  </g>
+  <text x="20" y="204" font-size="13" fill="#444">CC 5：<tspan fill="#1f6fd1">sub 在 WB（上上一條）</tspan>、<tspan fill="#b08000">and 在 MEM（上一條）</tspan>、<tspan fill="#1a7f37">or 在 EX（現在要用 operand 的這條）</tspan></text>
+
+  <!-- Part B: zoom into CC 5 -->
+  <line x1="20" y1="222" x2="800" y2="222" stroke="#ddd"/>
+  <text x="20" y="248" font-weight="bold" fill="#222">放大 CC 5：or 的 ALU 兩個輸入，各有兩個可能的 forwarding 來源</text>
+
+  <rect x="40" y="270" width="240" height="64" rx="6" fill="#ffe08a" stroke="#888"/>
+  <text x="160" y="295" text-anchor="middle" fill="#222">EX/MEM（上一條：and）</text>
+  <text x="160" y="320" text-anchor="middle" font-family="monospace" fill="#222">Rd = x12</text>
+
+  <rect x="40" y="420" width="240" height="64" rx="6" fill="#bfdcff" stroke="#888"/>
+  <text x="160" y="445" text-anchor="middle" fill="#222">MEM/WB（上上一條：sub）</text>
+  <text x="160" y="470" text-anchor="middle" font-family="monospace" fill="#222">Rd = x2，值 = −20</text>
+
+  <polygon points="560,285 640,320 640,430 560,465 560,395 575,375 560,355" fill="#c9f0d2" stroke="#555"/>
+  <text x="608" y="380" text-anchor="middle" font-size="13" fill="#222">or 的</text>
+  <text x="608" y="396" text-anchor="middle" font-size="13" fill="#222">ALU</text>
+  <g font-size="13" fill="#222">
+    <text x="652" y="314">a：第一個 operand</text><text x="652" y="332" font-family="monospace">rs1 = x6</text>
+    <text x="652" y="424">b：第二個 operand</text><text x="652" y="442" font-family="monospace">rs2 = x2</text>
+  </g>
+
+  <line x1="280" y1="302" x2="556" y2="320" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#no)"/>
+  <line x1="280" y1="302" x2="556" y2="430" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#no)"/>
+  <line x1="280" y1="452" x2="556" y2="320" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#no)"/>
+  <line x1="280" y1="452" x2="556" y2="430" stroke="#1a7f37" stroke-width="3" marker-end="url(#ok)"/>
+
+  <g font-weight="bold" text-anchor="middle">
+    <rect x="337" y="296" width="54" height="20" fill="#fff"/><text x="364" y="311" fill="#888">1a ✗</text>
+    <rect x="337" y="332" width="54" height="20" fill="#fff"/><text x="364" y="347" fill="#888">1b ✗</text>
+    <rect x="337" y="404" width="54" height="20" fill="#fff"/><text x="364" y="419" fill="#888">2a ✗</text>
+    <rect x="337" y="438" width="54" height="20" fill="#fff"/><text x="364" y="453" fill="#1a7f37">2b ✓</text>
+  </g>
+
+  <text x="20" y="510" font-size="13" fill="#444">數字 = 值來自哪一條（1 → 上一條，EX/MEM；2 → 上上一條，MEM/WB）；字母 = 送到 ALU 的哪個輸入（a → rs1，b → rs2）</text>
+</svg>

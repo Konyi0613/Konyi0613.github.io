@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" font-family="sans-serif" font-size="14">
+  <defs>
+    <marker id="fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="cmp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+  <rect width="820" height="580" fill="#ffffff"/>
+
+  <text x="20" y="28" font-weight="bold" fill="#222">page-75 的程式：每個 cycle 時，各 stage 裡是哪條 instruction</text>
+  <text x="20" y="52" font-family="monospace" font-size="13" fill="#444">ld x2,20(x1) → and x4,x2,x5 → or x8,x2,x6 → add x9,x4,x2</text>
+
+  <!-- row highlights -->
+  <rect x="20" y="224" width="780" height="62" fill="#fdecec"/>
+  <rect x="20" y="286" width="780" height="62" fill="#fff3e0"/>
+  <rect x="20" y="348" width="780" height="62" fill="#eaf7ee"/>
+  <rect x="20" y="472" width="780" height="62" fill="#eaf7ee"/>
+
+  <!-- header -->
+  <g text-anchor="middle" font-weight="bold" fill="#222">
+    <text x="50" y="90">Cycle</text>
+    <text x="125" y="90">IF</text><text x="215" y="90">ID</text><text x="305" y="90">EX</text>
+    <text x="395" y="90">MEM</text><text x="485" y="90">WB</text>
+  </g>
+  <line x1="20" y1="100" x2="800" y2="100" stroke="#999"/>
+  <g text-anchor="middle" fill="#444">
+    <text x="50" y="130">CC 1</text><text x="50" y="192">CC 2</text><text x="50" y="254" font-weight="bold" fill="#222">CC 3</text>
+    <text x="50" y="316" font-weight="bold" fill="#222">CC 4</text><text x="50" y="378" font-weight="bold" fill="#222">CC 5</text>
+    <text x="50" y="440">CC 6</text><text x="50" y="502" font-weight="bold" fill="#222">CC 7</text>
+  </g>
+
+  <!-- cells: x = 84 + 90j, y = y0 + 6, w 82, h 36 -->
+  <g stroke="#888">
+    <!-- CC1 -->
+    <rect x="84" y="106" width="82" height="36" fill="#ffe08a"/>
+    <!-- CC2 -->
+    <rect x="84" y="168" width="82" height="36" fill="#c9f0d2"/>
+    <rect x="174" y="168" width="82" height="36" fill="#ffe08a"/>
+    <!-- CC3 -->
+    <rect x="84" y="230" width="82" height="36" fill="#bfdcff"/>
+    <rect x="174" y="230" width="82" height="36" fill="#c9f0d2"/>
+    <rect x="264" y="230" width="82" height="36" fill="#ffe08a"/>
+    <!-- CC4 -->
+    <rect x="84" y="292" width="82" height="36" fill="#bfdcff" stroke="#e8590c" stroke-width="2.5"/>
+    <rect x="174" y="292" width="82" height="36" fill="#c9f0d2" stroke="#e8590c" stroke-width="2.5"/>
+    <rect x="264" y="292" width="82" height="36" fill="#ffffff" stroke-dasharray="5 3"/>
+    <rect x="354" y="292" width="82" height="36" fill="#ffe08a"/>
+    <!-- CC5 -->
+    <rect x="84" y="354" width="82" height="36" fill="#e6d4ff"/>
+    <rect x="174" y="354" width="82" height="36" fill="#bfdcff"/>
+    <rect x="264" y="354" width="82" height="36" fill="#c9f0d2"/>
+    <rect x="354" y="354" width="82" height="36" fill="#ffffff" stroke-dasharray="5 3"/>
+    <rect x="444" y="354" width="82" height="36" fill="#ffe08a"/>
+    <!-- CC6 -->
+    <rect x="174" y="416" width="82" height="36" fill="#e6d4ff"/>
+    <rect x="264" y="416" width="82" height="36" fill="#bfdcff"/>
+    <rect x="354" y="416" width="82" height="36" fill="#c9f0d2"/>
+    <rect x="444" y="416" width="82" height="36" fill="#ffffff" stroke-dasharray="5 3"/>
+    <!-- CC7 -->
+    <rect x="264" y="478" width="82" height="36" fill="#e6d4ff"/>
+    <rect x="354" y="478" width="82" height="36" fill="#bfdcff"/>
+    <rect x="444" y="478" width="82" height="36" fill="#c9f0d2"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" fill="#222">
+    <text x="125" y="129">ld</text>
+    <text x="125" y="191">and</text><text x="215" y="191">ld</text>
+    <text x="125" y="253">or</text><text x="215" y="253">and</text><text x="305" y="253">ld</text>
+    <text x="125" y="315">or ↻</text><text x="215" y="315">and ↻</text><text x="305" y="315" fill="#888" font-family="sans-serif">bubble</text><text x="395" y="315">ld</text>
+    <text x="125" y="377">add</text><text x="215" y="377">or</text><text x="305" y="377">and</text><text x="395" y="377" fill="#888" font-family="sans-serif">bubble</text><text x="485" y="377">ld</text>
+    <text x="215" y="439">add</text><text x="305" y="439">or</text><text x="395" y="439">and</text><text x="485" y="439" fill="#888" font-family="sans-serif">bubble</text>
+    <text x="305" y="501">add</text><text x="395" y="501">or</text><text x="485" y="501">and</text>
+  </g>
+
+  <!-- CC3: compare ld (EX) with and (ID) -->
+  <path d="M305,266 V276 H215 V269" fill="none" stroke="#cf222e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#cmp)"/>
+  <!-- CC5: forward ld's data from MEM/WB to and's ALU -->
+  <path d="M485,390 V400 H305 V393" fill="none" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fw)"/>
+  <!-- CC7: forward and's result from MEM/WB to add's ALU -->
+  <path d="M485,514 V524 H305 V517" fill="none" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fw)"/>
+
+  <!-- annotations -->
+  <g font-size="13" fill="#222">
+    <text x="545" y="248" fill="#cf222e" font-weight="bold">偵測：ID/EX.MemRead = 1，</text>
+    <text x="545" y="266" fill="#cf222e" font-weight="bold">ID/EX.Rd = x2 = IF/ID.Rs1 → stall</text>
+    <text x="545" y="310">PC、IF/ID 不更新：or、and 重做一次</text>
+    <text x="545" y="328">ID/EX 的 control 設 0：EX 變 bubble</text>
+    <text x="545" y="372">ld 讀出的 x2 已在 MEM/WB，</text>
+    <text x="545" y="390" fill="#1a7f37">forward 給 and 的 ALU 第一個輸入</text>
+    <text x="545" y="434">or 在 CC 5 的 ID 已讀到新的 x2</text>
+    <text x="545" y="452">（ld 在 WB 前半寫、or 後半讀）</text>
+    <text x="545" y="496">and 算出的 x4 在 MEM/WB，</text>
+    <text x="545" y="514" fill="#1a7f37">forward 給 add 的 ALU 第一個輸入</text>
+  </g>
+
+  <text x="20" y="566" font-size="13" fill="#444">↻ = 跟上一個 cycle 做同一件事（PC、IF/ID 沒更新）；虛線格 = bubble（control 全 0 的 nop），每個 cycle 往後移一個 stage</text>
+</svg>

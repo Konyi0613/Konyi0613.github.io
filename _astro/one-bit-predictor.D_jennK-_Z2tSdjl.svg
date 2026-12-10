@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="sans-serif" font-size="14">
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <marker id="flip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/>
+    </marker>
+  </defs>
+  <rect width="800" height="350" fill="#ffffff"/>
+
+  <!-- rounds -->
+  <g text-anchor="middle" font-weight="bold" fill="#222">
+    <text x="340" y="30">外層第 1 輪（內層跑 4 次）</text>
+    <text x="620" y="30">外層第 2 輪（內層跑 4 次）</text>
+  </g>
+  <line x1="480" y1="15" x2="480" y2="285" stroke="#999" stroke-dasharray="5 4"/>
+
+  <!-- column numbers -->
+  <text x="20" y="72" fill="#444">內層 beq 第幾次執行</text>
+  <g text-anchor="middle" fill="#444">
+    <text x="235" y="72">1</text><text x="305" y="72">2</text><text x="375" y="72">3</text><text x="445" y="72">4</text>
+    <text x="515" y="72">5</text><text x="585" y="72">6</text><text x="655" y="72">7</text><text x="725" y="72">8</text>
+  </g>
+
+  <!-- prediction row -->
+  <text x="20" y="128" fill="#222" font-weight="bold">預測</text>
+  <text x="20" y="146" fill="#444" font-size="12">（查表：上一次的結果）</text>
+  <g stroke="#888" stroke-width="1.5">
+    <rect x="210" y="110" width="50" height="36" fill="#fde2e2" stroke="#cf222e" stroke-width="2.5"/>
+    <rect x="280" y="110" width="50" height="36" fill="#dff3e4"/>
+    <rect x="350" y="110" width="50" height="36" fill="#dff3e4"/>
+    <rect x="420" y="110" width="50" height="36" fill="#fde2e2" stroke="#cf222e" stroke-width="2.5"/>
+    <rect x="490" y="110" width="50" height="36" fill="#fde2e2" stroke="#cf222e" stroke-width="2.5"/>
+    <rect x="560" y="110" width="50" height="36" fill="#dff3e4"/>
+    <rect x="630" y="110" width="50" height="36" fill="#dff3e4"/>
+    <rect x="700" y="110" width="50" height="36" fill="#fde2e2" stroke="#cf222e" stroke-width="2.5"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" font-weight="bold" fill="#222">
+    <text x="235" y="134">N</text><text x="305" y="134">T</text><text x="375" y="134">T</text><text x="445" y="134">T</text>
+    <text x="515" y="134">N</text><text x="585" y="134">T</text><text x="655" y="134">T</text><text x="725" y="134">T</text>
+  </g>
+
+  <!-- update arrows: actual result of execution i becomes prediction of execution i+1 -->
+  <g stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#up)">
+    <line x1="245" y1="200" x2="295" y2="150"/>
+    <line x1="315" y1="200" x2="365" y2="150"/>
+    <line x1="385" y1="200" x2="435" y2="150"/>
+    <line x1="595" y1="200" x2="645" y2="150"/>
+    <line x1="665" y1="200" x2="715" y2="150"/>
+  </g>
+  <g stroke="#e8590c" stroke-width="2.5" fill="none" marker-end="url(#flip)">
+    <line x1="455" y1="200" x2="505" y2="150"/>
+    <line x1="525" y1="200" x2="575" y2="150"/>
+  </g>
+
+  <!-- actual row -->
+  <text x="20" y="218" fill="#222" font-weight="bold">實際結果</text>
+  <text x="20" y="236" fill="#444" font-size="12">（執行完寫回表裡）</text>
+  <g stroke="#888" fill="#eef1f5">
+    <rect x="210" y="200" width="50" height="36"/><rect x="280" y="200" width="50" height="36"/>
+    <rect x="350" y="200" width="50" height="36"/><rect x="420" y="200" width="50" height="36"/>
+    <rect x="490" y="200" width="50" height="36"/><rect x="560" y="200" width="50" height="36"/>
+    <rect x="630" y="200" width="50" height="36"/><rect x="700" y="200" width="50" height="36"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" font-weight="bold" fill="#222">
+    <text x="235" y="224">T</text><text x="305" y="224">T</text><text x="375" y="224">T</text><text x="445" y="224">N</text>
+    <text x="515" y="224">T</text><text x="585" y="224">T</text><text x="655" y="224">T</text><text x="725" y="224">N</text>
+  </g>
+
+  <!-- result row -->
+  <text x="20" y="272" fill="#222" font-weight="bold">猜對嗎</text>
+  <g text-anchor="middle" font-weight="bold" font-size="16">
+    <text x="235" y="272" fill="#cf222e">✗</text><text x="305" y="272" fill="#1a7f37">✓</text>
+    <text x="375" y="272" fill="#1a7f37">✓</text><text x="445" y="272" fill="#cf222e">✗</text>
+    <text x="515" y="272" fill="#cf222e">✗</text><text x="585" y="272" fill="#1a7f37">✓</text>
+    <text x="655" y="272" fill="#1a7f37">✓</text><text x="725" y="272" fill="#cf222e">✗</text>
+  </g>
+
+  <g font-size="13" fill="#444">
+    <text x="20" y="310">T = taken（跳回 inner 再跑一次），N = not taken（內層結束，往下走）。斜箭頭：這次的實際結果存進表裡，變成下一次的預測。</text>
+    <text x="20" y="332">每輪錯 2 次：第一次（表裡還是上一輪最後留下的 N）和最後一次（表裡是 T，實際是 N）。橘色箭頭是預測被翻轉的地方。</text>
+  </g>
+</svg>
